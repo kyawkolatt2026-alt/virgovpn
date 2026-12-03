@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIRGO VPN - Register</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#0b1020;color:white;font-family:Arial,sans-serif}
+.card{width:100%;max-width:400px;background:#17213a;padding:30px;border-radius:20px}
+h1{text-align:center;color:#a78bfa}
+p{text-align:center;color:#aebbd2}
+input,button{width:100%;padding:14px;margin-top:14px;border-radius:10px;font-size:15px}
+input{background:#0b1222;border:1px solid #42506b;color:white}
+button{background:#8061ed;color:white;border:0;font-weight:bold}
+#message{font-size:13px;text-align:center}
+a{color:#bbaaff}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>VIRGO VPN</h1>
+<p>Create your customer account</p>
+<form id="form">
+<input id="email" type="email" placeholder="Email Address" required>
+<input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required>
+<input id="confirm" type="password" placeholder="Confirm Password" minlength="6" required>
+<button id="submit" type="submit">CREATE ACCOUNT</button>
+</form>
+<p id="message"></p>
+<p>Already registered? <a href="login.html">Login</a></p>
+</div>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCFYW9uE4Vn_0KqhoDC1hKaM0_uFx8w9rg",
+  authDomain: "virgo-vpn-panel-624bb.firebaseapp.com",
+  projectId: "virgo-vpn-panel-624bb",
+  storageBucket: "virgo-vpn-panel-624bb.firebasestorage.app",
+  messagingSenderId: "306616479145",
+  appId: "1:306616479145:web:b5ec32aed6a5e2765968b8"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+document.getElementById("form").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("submit");
+
+  if(password !== confirm){
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "CREATING ACCOUNT...";
+
+  try {
+    await auth.createUserWithEmailAndPassword(email, password);
+    message.textContent = "Registration successful!";
+    message.style.color = "#86efac";
+    setTimeout(() => location.href = "index.html", 1200);
+  } catch(error) {
+    message.textContent = error.code === "auth/email-already-in-use"
+      ? "This email is already registered."
+      : error.message;
+    message.style.color = "#fca5a5";
+  } finally {
+    button.disabled = false;
+    button.textContent = "CREATE ACCOUNT";
+  }
+});
+</script>
+</body>
+</html>
