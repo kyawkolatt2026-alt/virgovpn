@@ -4,35 +4,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIRGO VPN - Register</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<title>VIRGO VPN — Create Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+  --purple:#7255df;
+  --bg:#f5f5fa;
+  --card:#fff;
+  --text:#242438;
+  --muted:#85859a;
+  --border:#e9e8f1;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#0b1020;color:white;font-family:Arial,sans-serif}
-.card{width:100%;max-width:400px;background:#17213a;padding:30px;border-radius:20px}
-h1{text-align:center;color:#a78bfa}
-p{text-align:center;color:#aebbd2}
-input,button{width:100%;padding:14px;margin-top:14px;border-radius:10px;font-size:15px}
-input{background:#0b1222;border:1px solid #42506b;color:white}
-button{background:#8061ed;color:white;border:0;font-weight:bold}
-#message{font-size:13px;text-align:center}
-a{color:#bbaaff}
+body{
+  margin:0;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;background:var(--bg);
+  font-family:Inter,sans-serif;color:var(--text);
+}
+.card{
+  width:100%;max-width:430px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:36px;
+  box-shadow:0 15px 50px rgba(40,30,90,.07);
+}
+.logo{
+  width:62px;height:62px;border-radius:19px;
+  background:linear-gradient(135deg,#8c72f4,#6041cf);
+  color:white;display:flex;align-items:center;
+  justify-content:center;font-size:25px;font-weight:800;
+  margin-bottom:25px;
+}
+h1{font-size:27px;margin:0 0 9px;font-weight:800}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:25px}
+label{display:block;font-size:13px;font-weight:700;margin:17px 0 9px}
+input{
+  width:100%;height:51px;border:1px solid var(--border);
+  border-radius:12px;padding:0 15px;font-size:14px;
+  outline:none;background:#fafaff;
+}
+input:focus{border-color:var(--purple);background:white}
+button{
+  width:100%;height:52px;margin-top:25px;
+  border:0;border-radius:13px;background:var(--purple);
+  color:white;font-size:15px;font-weight:700;cursor:pointer;
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+.message{font-size:13px;margin-top:16px;line-height:1.6}
+.links{text-align:center;margin-top:24px;font-size:13px;color:var(--muted);line-height:2}
+a{color:var(--purple);font-weight:700;text-decoration:none}
+.back{display:block;text-align:center;margin-top:20px;font-size:13px}
 </style>
 </head>
 <body>
+
 <div class="card">
-<h1>VIRGO VPN</h1>
-<p>Create your customer account</p>
-<form id="form">
-<input id="email" type="email" placeholder="Email Address" required>
-<input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required>
-<input id="confirm" type="password" placeholder="Confirm Password" minlength="6" required>
-<button id="submit" type="submit">CREATE ACCOUNT</button>
-</form>
-<p id="message"></p>
-<p>Already registered? <a href="login.html">Login</a></p>
+  <div class="logo">V</div>
+  <h1>Create Account</h1>
+  <div class="sub">Join VIRGO VPN and enjoy premium VPN services.</div>
+
+  <form id="form">
+    <label>Email Address</label>
+    <input id="email" type="email" placeholder="Enter your email" required autocomplete="email">
+
+    <label>Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters" minlength="6" required autocomplete="new-password">
+
+    <label>Confirm Password</label>
+    <input id="confirm" type="password" placeholder="Confirm your password" minlength="6" required autocomplete="new-password">
+
+    <button id="submit" type="submit">Create Account</button>
+    <div id="message" class="message"></div>
+  </form>
+
+  <div class="links">
+    Already have an account? <a href="login.html">Sign In</a>
+  </div>
+
+  <a class="back" href="index.html">← Back to Shop</a>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyCFYW9uE4Vn_0KqhoDC1hKaM0_uFx8w9rg",
@@ -46,36 +100,48 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 
-document.getElementById("form").addEventListener("submit", async function(e){
+document.getElementById("form").addEventListener("submit", async e => {
   e.preventDefault();
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const confirm = document.getElementById("confirm").value;
-  const message = document.getElementById("message");
-  const button = document.getElementById("submit");
+  const msg = document.getElementById("message");
+  const btn = document.getElementById("submit");
 
   if(password !== confirm){
-    message.textContent = "Passwords do not match.";
+    msg.style.color = "#e34d68";
+    msg.textContent = "Passwords do not match.";
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "CREATING ACCOUNT...";
+  btn.disabled = true;
+  btn.textContent = "Creating account...";
+  msg.textContent = "";
 
   try {
     await auth.createUserWithEmailAndPassword(email, password);
-    message.textContent = "Registration successful!";
-    message.style.color = "#86efac";
-    setTimeout(() => location.href = "index.html", 1200);
+
+    msg.style.color = "#16a36a";
+    msg.textContent = "Registration successful! Redirecting...";
+
+    setTimeout(() => location.replace("index.html"), 1000);
+
   } catch(error) {
-    message.textContent = error.code === "auth/email-already-in-use"
-      ? "This email is already registered."
-      : error.message;
-    message.style.color = "#fca5a5";
-  } finally {
-    button.disabled = false;
-    button.textContent = "CREATE ACCOUNT";
+    msg.style.color = "#e34d68";
+
+    if(error.code === "auth/email-already-in-use"){
+      msg.textContent = "This email is already registered.";
+    } else if(error.code === "auth/weak-password"){
+      msg.textContent = "Password must be at least 6 characters.";
+    } else if(error.code === "auth/invalid-email"){
+      msg.textContent = "Please enter a valid email address.";
+    } else {
+      msg.textContent = error.message;
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Create Account";
   }
 });
 </script>
