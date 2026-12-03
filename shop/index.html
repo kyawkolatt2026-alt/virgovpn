@@ -1,12 +1,191 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIRGO VPN Shop</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIRGO VPN Premium Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--p:#fff;--ink:#172033;--mut:#778198;--ln:#e8ebf1;--pr:#6558e8;--soft:#f2f3f8}
+[data-theme="dark"]{--bg:#0f1524;--p:#182033;--ink:#e7ecf7;--mut:#95a1b8;--ln:#2a3450;--soft:#26314a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 'Noto Sans Myanmar',sans-serif}
+.side{position:fixed;inset:0 auto 0 0;width:220px;background:#111a2a;color:white;padding:20px 13px}
+.brand{font-size:18px;font-weight:700;padding:10px;margin-bottom:25px}
+.brand b{background:linear-gradient(145deg,#9289ff,#5b4cde);padding:9px 12px;border-radius:12px;margin-right:8px}
+nav{display:grid;gap:6px}
+nav button{border:0;background:none;color:#b6c0d0;text-align:left;padding:12px;border-radius:10px;font:inherit;cursor:pointer}
+nav button.on{background:var(--pr);color:white}
+main{margin-left:220px;padding:22px 26px;max-width:1450px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+h1{font-size:21px;margin:0}
+h2{font-size:16px;margin:0 0 12px}
+small,.mut{color:var(--mut)}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;font-weight:700}
+.btn.pr{background:var(--pr);color:white}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:17px;margin-bottom:14px}
+.hero{background:linear-gradient(120deg,#5144ce,#8278f3);color:white;padding:25px;border-radius:16px;margin-bottom:15px}
+.hero h2{font-size:21px}
+.hero p{color:#eeeaff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stat{background:var(--p);border:1px solid var(--ln);padding:17px;border-radius:15px}
+.stat small{display:block}
+.stat strong{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.plan{background:var(--p);border:1px solid var(--ln);border-radius:15px;padding:18px}
+.price{font-size:20px;font-weight:700;color:var(--pr);margin:12px 0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{background:var(--p);border:1px solid var(--ln);padding:15px;border-radius:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.quick b{display:block;margin-top:5px}
+.notice{background:var(--soft);padding:12px;border-radius:10px;color:var(--mut);margin-top:12px;font-size:12px}
+.mobile{display:none}
+@media(max-width:800px){
+.side{display:none}
+main{margin:0;padding:15px 12px 90px}
+.stats{grid-template-columns:1fr 1fr}
+.mobile{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--p);border-top:1px solid var(--ln);padding:8px 3px}
+.mobile button{border:0;background:none;color:var(--mut);font:inherit;font-size:10px}
+.mobile button.on{color:var(--pr);font-weight:700}
+.mobile span{display:block;font-size:18px}
+}
+</style>
 </head>
 <body>
-  <h1>VIRGO VPN Shop</h1>
-  <p>Welcome to VIRGO VPN Wallet Shop</p>
+
+<aside class="side">
+<div class="brand"><b>✦</b> VIRGO VPN</div>
+<nav id="nav"></nav>
+</aside>
+
+<main>
+<header>
+<div>
+<h1 id="title">Dashboard</h1>
+<small>VIRGO VPN Wallet Shop</small>
+</div>
+<button class="btn" onclick="theme()">◐ Theme</button>
+</header>
+<div id="view"></div>
+</main>
+
+<nav class="mobile" id="mobile"></nav>
+
+<script>
+const menu=[
+["home","⌂","Dashboard"],
+["packages","▦","Packages"],
+["wallet","◈","Wallet"],
+["orders","↗","Orders"],
+["account","◎","Account"]
+];
+let page="home";
+
+function go(p){
+page=p;
+render();
+window.scrollTo(0,0);
+}
+
+function theme(){
+let d=document.documentElement;
+d.dataset.theme=d.dataset.theme==="dark"?"light":"dark";
+localStorage.setItem("virgo-theme",d.dataset.theme);
+}
+
+if(localStorage.getItem("virgo-theme")){
+document.documentElement.dataset.theme=localStorage.getItem("virgo-theme");
+}
+
+function render(){
+const navHTML=menu.map(x=>`
+<button class="${page===x[0]?'on':''}" onclick="go('${x[0]}')">
+${x[1]}　${x[2]}
+</button>`).join("");
+
+document.getElementById("nav").innerHTML=navHTML;
+document.getElementById("mobile").innerHTML=menu.map(x=>`
+<button class="${page===x[0]?'on':''}" onclick="go('${x[0]}')">
+<span>${x[1]}</span>${x[2]}
+</button>`).join("");
+
+document.getElementById("title").textContent=
+menu.find(x=>x[0]===page)[2];
+
+const pages={};
+
+pages.home=`
+<div class="hero">
+<h2>VIRGO VPN Shop မှ ကြိုဆိုပါတယ် ✦</h2>
+<p>သင့် VPN ဝန်ဆောင်မှု၊ Wallet နှင့် ဝယ်ယူမှုများကို တစ်နေရာတည်းမှာ စီမံပါ။</p>
+<button class="btn" onclick="go('packages')">Packages ကြည့်ရန် →</button>
+</div>
+
+<div class="stats">
+<div class="stat"><small>Wallet လက်ကျန်</small><strong>— MMK</strong></div>
+<div class="stat"><small>VIP Token</small><strong>မချိတ်ဆက်ရသေး</strong></div>
+<div class="stat"><small>VPN သက်တမ်း</small><strong>—</strong></div>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h2>အမြန်လုပ်ဆောင်ရန်</h2>
+<div class="quick">
+<button onclick="go('packages')">▦<b>Package ဝယ်ရန်</b><small>VPN Plan ရွေးရန်</small></button>
+<button onclick="go('wallet')">◈<b>Wallet ငွေဖြည့်ရန်</b><small>KPay ဖြင့် ငွေဖြည့်ရန်</small></button>
+<button onclick="go('orders')">↗<b>အော်ဒါမှတ်တမ်း</b><small>ဝယ်ယူမှုများကြည့်ရန်</small></button>
+<button onclick="go('account')">◎<b>My Account</b><small>VIP Token ချိတ်ရန်</small></button>
+</div>
+</div>`;
+
+pages.packages=`
+<div class="card">
+<h2>VPN Premium Packages</h2>
+<div class="grid">
+<div class="plan">
+<small>1 MONTH</small>
+<h2>1 Month Plan</h2>
+<div class="price">ဈေးနှုန်း မသတ်မှတ်ရသေး</div>
+<p>• VPN Access<br>• VIP Token ဖြင့် အသုံးပြုရန်</p>
+<button class="btn pr" disabled>မကြာမီ ရရှိနိုင်ပါမည်</button>
+</div>
+<div class="plan">
+<small>3 MONTHS</small>
+<h2>3 Months Plan</h2>
+<div class="price">ဈေးနှုန်း မသတ်မှတ်ရသေး</div>
+<p>• VPN Access<br>• VIP Token ဖြင့် အသုံးပြုရန်</p>
+<button class="btn pr" disabled>မကြာမီ ရရှိနိုင်ပါမည်</button>
+</div>
+</div>
+<div class="notice">Package ဈေးနှုန်းများ အတည်ပြုပြီးမှ ဝယ်ယူမှုကို ဖွင့်ပေးပါမည်။</div>
+</div>`;
+
+pages.wallet=`
+<div class="stats">
+<div class="stat"><small>Wallet လက်ကျန်</small><strong>— MMK</strong></div>
+<div class="stat"><small>Pending Deposit</small><strong>—</strong></div>
+</div>
+<div class="card" style="margin-top:15px">
+<h2>Wallet ငွေဖြည့်ရန်</h2>
+<div class="notice">KPay ငွေဖြည့်ခြင်း၊ Screenshot တင်ခြင်းနှင့် Admin အတည်ပြုစနစ်ကို Backend ချိတ်ဆက်ပြီးမှ ဖွင့်ပေးပါမည်။</div>
+</div>`;
+
+pages.orders=`
+<div class="card">
+<h2>My Orders</h2>
+<div class="notice">အော်ဒါမှတ်တမ်း မရှိသေးပါ။ Backend ချိတ်ဆက်ပြီးနောက် ဒီနေရာမှာ ပြသပါမည်။</div>
+</div>`;
+
+pages.account=`
+<div class="card">
+<h2>My Account</h2>
+<p>အကောင့်အချက်အလက်</p>
+<div class="notice">VIP Token ချိတ်ဆက်ခြင်းနှင့် VPN သက်တမ်းအချက်အလက်ကို လုံခြုံစွာ Backend ချိတ်ဆက်ပြီးမှ ပြသပါမည်။</div>
+</div>`;
+
+document.getElementById("view").innerHTML=pages[page];
+}
+
+render();
+</script>
 </body>
 </html>
