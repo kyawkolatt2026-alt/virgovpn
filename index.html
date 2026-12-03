@@ -113,44 +113,33 @@ body.light-mode{--bg:#f1f5f9;--card:#fff;--card2:#f8fafc;--input:#f8fafc;--borde
 .btn-form-small{height:45px;border:0;border-radius:12px;color:white;font-weight:900;cursor:pointer}
 .btn-back-form{background:#475569}.btn-update-form{background:#6366f1}
 
-/* NEW VERTICAL NEON TICKET DESIGN */
+/* TICKET WITHOUT OUTER BORDER BOX */
 .card-capture-area{position:fixed;left:-12000px;top:0;width:620px;height:940px;overflow:visible}
 .vip-card{
   position:relative;
   width:620px;
   height:940px;
-  background:
-    radial-gradient(circle at 18% 14%, rgba(34,211,238,.24), transparent 36%),
-    radial-gradient(circle at 86% 24%, rgba(168,85,247,.26), transparent 38%),
-    radial-gradient(circle at 50% 88%, rgba(59,130,246,.22), transparent 42%),
-    #060913;
-  padding:46px;
+  background:transparent;
+  padding:0;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   font-family:Inter,"Segoe UI",Arial,sans-serif;
-  box-shadow:inset 0 0 0 2px rgba(34,211,238,.28), inset 0 0 36px rgba(139,92,246,.16);
 }
 .tkt-top-section{
   position:relative;
   flex:1;
   background:linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-radius:14px 14px 0 0;
-  border-top:2px solid rgba(34,211,238,.75);
-  border-left:2px solid rgba(139,92,246,.45);
-  border-right:2px solid rgba(34,211,238,.45);
+  border-radius:18px 18px 0 0;
   padding:42px 44px 36px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  box-shadow:0 0 24px rgba(34,211,238,.28), 0 0 46px rgba(139,92,246,.20);
 }
 .tkt-notch-row{
   position:relative;
-  height:28px;
+  height:30px;
   background:#f8fafc;
-  border-left:2px solid rgba(139,92,246,.45);
-  border-right:2px solid rgba(34,211,238,.45);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -162,32 +151,27 @@ body.light-mode{--bg:#f1f5f9;--card:#fff;--card2:#f8fafc;--input:#f8fafc;--borde
   position:absolute;
   top:50%;
   transform:translateY(-50%);
-  width:28px;
-  height:28px;
+  width:30px;
+  height:30px;
   border-radius:50%;
-  background:#070b17;
-  box-shadow:0 0 12px rgba(34,211,238,.45);
+  background:#070a12;
 }
-.tkt-notch-row:before{left:-15px;border-right:2px solid rgba(34,211,238,.65);}
-.tkt-notch-row:after{right:-15px;border-left:2px solid rgba(168,85,247,.65);}
+.tkt-notch-row:before{left:-15px;}
+.tkt-notch-row:after{right:-15px;}
 .tkt-dash-line{
-  width:calc(100% - 36px);
-  border-top:3px dashed #0891b2;
+  width:calc(100% - 40px);
+  border-top:3px dashed #94a3b8;
 }
 .tkt-bottom-section{
   position:relative;
   height:185px;
   background:linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-  border-radius:0 0 14px 14px;
-  border-bottom:2px solid rgba(168,85,247,.75);
-  border-left:2px solid rgba(139,92,246,.45);
-  border-right:2px solid rgba(34,211,238,.45);
+  border-radius:0 0 18px 18px;
   padding:24px 44px 30px;
   display:flex;
   flex-direction:column;
   justify-content:center;
   gap:14px;
-  box-shadow:0 0 24px rgba(139,92,246,.26), 0 0 44px rgba(34,211,238,.18);
 }
 .tkt-brand-header{
   display:flex;
@@ -208,7 +192,6 @@ body.light-mode{--bg:#f1f5f9;--card:#fff;--card2:#f8fafc;--input:#f8fafc;--borde
   border-radius:18px;
   padding:4px;
   background:linear-gradient(135deg,#06b6d4,#8b5cf6);
-  box-shadow:0 0 18px rgba(34,211,238,.35);
   flex-shrink:0;
 }
 .tkt-logo-box img{
@@ -1102,7 +1085,7 @@ await new Promise(resolve=>setTimeout(resolve,200));
 
 const canvas=await html2canvas(vipCard,{
 scale:2.5,
-backgroundColor:"#060913",
+backgroundColor:null,
 useCORS:true,
 allowTaint:false,
 logging:false,
